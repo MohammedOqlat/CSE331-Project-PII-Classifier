@@ -1,6 +1,8 @@
 field_id,scenario,field_name,outcome,tool_roles,tool_sensitivity,reference_roles,reference_sensitivity,rules_fired
 U12,university,scholarship_status,missed,REVIEW_NEEDED,REVIEW_NEEDED,none,medium,
+U13,university,gender,incorrect,none,low,quasi,low,R14
 H11,healthcare,visit_date,missed,REVIEW_NEEDED,REVIEW_NEEDED,quasi,medium,
+H12,healthcare,doctor_name,missed,REVIEW_NEEDED,REVIEW_NEEDED,none,medium,
 H13,healthcare,blood_type,missed,REVIEW_NEEDED,REVIEW_NEEDED,none,high,
 H15,healthcare,weight_kg,missed,REVIEW_NEEDED,REVIEW_NEEDED,none,medium,
 S14,shopping,loyalty_card_number,incorrect,direct,high,direct,medium,R06
