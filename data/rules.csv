@@ -1,0 +1,27 @@
+rule_id,scenario,match_type,field_keyword,context_needed,id_role,sensitivity,explanation
+R01,any,contains,national_id,,direct,high,Government-issued ID number: identifies one person on its own and is highly sensitive.
+R02,any,contains,student_id,,direct,medium,Student number: unique per person and links straight to the registry record.
+R03,any,contains,full_name|patient_name|customer_name,,direct,medium,"A person's full name points to one individual, so it is a direct identifier."
+R04,any,contains,email,,direct,medium,E-mail address is unique to a person and is used to contact them.
+R05,any,contains,phone,,direct,medium,Phone number is unique to a person (or a contact) and is used to reach them.
+R06,any,contains,card_number|credit_card,,direct,high,Payment card number identifies the account holder and enables fraud if exposed.
+R07,any,contains,medical_record_number|mrn,,direct,high,Medical record number is unique per patient and unlocks that patient's health record.
+R08,any,contains,insurance_policy,,direct,medium,Insurance policy number is unique per insured person and links to claims.
+R09,any,contains,customer_id|account_id,,direct,medium,Customer/account ID is unique per person and links to purchases and profile.
+R10,any,contains,home_address|shipping_address|billing_address|street_address,,direct|quasi,medium,A full address points to one household (direct); its parts such as city or postal code also work as quasi-identifiers.
+R11,any,contains,birth_date|date_of_birth|dob|birth_year,gender|sex|zip|postal|city,quasi,medium,"Birth date is not unique alone, but together with gender and location it singles out many people."
+R12,any,contains,birth_date|date_of_birth|dob|birth_year,,quasi,low,Birth date is not unique on its own but is a classic quasi-identifier.
+R13,any,exact,gender|sex,birth|dob|zip|postal|city|department|age_band,quasi,low,"Gender is weak alone, but combined with birth date or location it helps narrow down a person."
+R14,any,exact,gender|sex,,none,low,Gender alone splits the population in two and does not identify anyone.
+R15,any,contains,zip|postal,birth|dob|gender|sex,quasi,low,A postal code combined with birth date or gender leaves very small groups of people.
+R16,any,contains,zip|postal,,quasi,low,A postal code is a location attribute: weak alone but usable for linkage.
+R17,university,contains,department|faculty,,quasi,low,Department/faculty is shared by many students but narrows candidates when combined with other fields.
+R18,any,contains,city,,quasi,low,City is a coarse location attribute that can help link records.
+R19,university,contains,gpa|grade,,none,medium,"Academic results are personal and can harm a student if exposed, but do not identify anyone alone."
+R20,any,contains,disability|diagnos|medicat|lab_result|allerg,,none,high,Health information is special-category data with high harm if exposed; it does not identify a person alone.
+R21,any,contains,history,,none,medium,"Behaviour history (purchases, browsing) reveals habits and profiles a person, but does not identify them alone."
+R22,shopping,exact,product_name,,none,low,"Describes a catalogue item, not a person."
+R23,shopping,contains,order_total|price|amount,,none,low,A money amount for an order is low risk and does not identify a person.
+R24,any,exact,id,,review,,"A bare 'id' does not say what it identifies, so a human must decide."
+R25,shopping,exact,name,,review,,In a shop a bare 'name' may be a customer's name or a product name.
+R26,university,exact,name,,direct,medium,"In the university scenario a bare 'name' means a person's name, which is a direct identifier."

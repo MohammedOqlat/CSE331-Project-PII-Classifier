@@ -1,31 +1,49 @@
-﻿ID,Scenario,Data Field,Synthetic Value,Synthetic
-1,University,Student ID,STU-TEST-001,TRUE
-2,University,Full Name,Student A,TRUE
-3,University,University Email,student.a@example.test,TRUE
-4,University,Phone Number,079-XXX-0001,TRUE
-5,University,Date of Birth,2004-03-18,TRUE
-6,University,Program of Study,Computer Science,TRUE
-7,University,Enrollment Year,2024,TRUE
-8,University,Course Section,CS-TEST-02,TRUE
-9,University,Scholarship Status,Need-based scholarship,TRUE
-10,University,Disability Accommodation,Extra exam time,TRUE
-11,Healthcare,Patient Record Number,MRN-TEST-001,TRUE
-12,Healthcare,Patient Name,Patient A,TRUE
-13,Healthcare,Phone Number,079-XXX-0002,TRUE
-14,Healthcare,Date of Birth,1988-11-02,TRUE
-15,Healthcare,Postal Code,00000,TRUE
-16,Healthcare,Clinic Visit Date,2026-10-14,TRUE
-17,Healthcare,Diagnosis,Type 2 diabetes,TRUE
-18,Healthcare,Medication,Medication A,TRUE
-19,Healthcare,Rare Condition,Condition X,TRUE
-20,Healthcare,Blood Type,O negative,TRUE
-21,Online Shopping,Customer ID,CUST-TEST-001,TRUE
-22,Online Shopping,Account Email,buyer.a@example.test,TRUE
-23,Online Shopping,Phone Number,079-XXX-0003,TRUE
-24,Online Shopping,Delivery Address,"12 Sample Street, Example City",TRUE
-25,Online Shopping,Postal Code,00000,TRUE
-26,Online Shopping,Purchase Date,2026-11-02,TRUE
-27,Online Shopping,Product Category,Health testing supplies,TRUE
-28,Online Shopping,Purchase History,Repeated orders of testing strips,TRUE
-29,Online Shopping,Loyalty Tier,Gold,TRUE
-30,Online Shopping,Delivery Time Window,"Weekdays, 8-9 AM",TRUE
+field_id,scenario,field_name,sample_value,context_fields,split,synthetic
+U01,university,student_id,SYN-U-0001,,dev,yes
+U02,university,full_name,Synthetic Person 02,,dev,yes
+U03,university,university_email,s0003@example.test,,dev,yes
+U04,university,national_id_number,SYN-N-0004,,dev,yes
+U05,university,birth_date,2004-03-15,gender;postal_code,dev,yes
+U06,university,gender,female,birth_date;postal_code,dev,yes
+U07,university,gpa,3.4,student_id,dev,yes
+U08,university,department,Cybersecurity,birth_date;gender,dev,yes
+U09,university,phone_number,555-0109,,dev,yes
+U10,university,disability_accommodation,extra exam time,student_id,dev,yes
+U11,university,residence_city,Irbid,birth_date;gender,test,yes
+U12,university,scholarship_status,partial,student_id;department,test,yes
+U13,university,gender,female,,test,yes
+U14,university,name,Synthetic Person 14,,test,yes
+U15,university,id,1042,,test,yes
+U16,university,emergency_contact_phone,555-0116,student_id,test,yes
+H01,healthcare,patient_name,Synthetic Patient 01,,dev,yes
+H02,healthcare,medical_record_number,SYN-MRN-0002,,dev,yes
+H03,healthcare,diagnosis,type 2 diabetes,medical_record_number,dev,yes
+H04,healthcare,medication,metformin,diagnosis,dev,yes
+H05,healthcare,date_of_birth,1985-07-02,postal_code;sex,dev,yes
+H06,healthcare,postal_code,11110,date_of_birth;sex,dev,yes
+H07,healthcare,sex,male,date_of_birth;postal_code,dev,yes
+H08,healthcare,home_address,"12 Example Street, Synthetic City",,dev,yes
+H09,healthcare,insurance_policy_number,SYN-INS-0009,,dev,yes
+H10,healthcare,lab_result,HbA1c 7.2,medical_record_number,dev,yes
+H11,healthcare,visit_date,2026-03-05,date_of_birth;postal_code,test,yes
+H12,healthcare,doctor_name,Dr. Synthetic 12,diagnosis,test,yes
+H13,healthcare,blood_type,O+,date_of_birth;sex,test,yes
+H14,healthcare,email,p14@example.test,,test,yes
+H15,healthcare,weight_kg,72,date_of_birth;sex,test,yes
+H16,healthcare,id,5001,diagnosis,test,yes
+S01,shopping,customer_name,Synthetic Customer 01,,dev,yes
+S02,shopping,email,c02@example.test,,dev,yes
+S03,shopping,shipping_address,"5 Sample Road, Synthetic City",,dev,yes
+S04,shopping,credit_card_number,0000-0000-0000-0004,,dev,yes
+S05,shopping,phone,555-0105,,dev,yes
+S06,shopping,purchase_history,laptop; headset,customer_id,dev,yes
+S07,shopping,product_name,Sample Wireless Mouse,,dev,yes
+S08,shopping,order_total,49.90,order_id,dev,yes
+S09,shopping,zip_code,11110,birth_date;gender,dev,yes
+S10,shopping,customer_id,SYN-C-0010,,dev,yes
+S11,shopping,birth_date,1999-11-30,zip_code;gender,test,yes
+S12,shopping,ip_address,192.0.2.17,customer_id,test,yes
+S13,shopping,name,Sample Item 13,,test,yes
+S14,shopping,loyalty_card_number,SYN-L-0014,,test,yes
+S15,shopping,gender,female,zip_code;birth_date,test,yes
+S16,shopping,browsing_history,phones; cases,customer_id,test,yes

@@ -1,0 +1,7 @@
+label,tp,fp,fn,precision,recall
+direct,15,0,0,1.0,1.0
+quasi,9,0,0,1.0,1.0
+none,8,0,0,1.0,1.0
+low,7,0,0,1.0,1.0
+medium,16,0,0,1.0,1.0
+high,7,0,0,1.0,1.0
