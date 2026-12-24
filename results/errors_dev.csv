@@ -1,8 +1,0 @@
-field_id,scenario,field_name,outcome,tool_roles,tool_sensitivity,reference_roles,reference_sensitivity,rules_fired
-U10,university,disability_accommodation,incorrect,none,high,REVIEW_NEEDED,REVIEW_NEEDED,R20
-H03,healthcare,diagnosis,incorrect,none,high,quasi,high,R20
-H04,healthcare,medication,incorrect,none,high,quasi,high,R20
-H08,healthcare,home_address,incorrect,direct|quasi,medium,direct,high,R10
-H09,healthcare,insurance_policy_number,incorrect,direct,medium,direct,high,R08
-H10,healthcare,lab_result,incorrect,none,high,quasi,high,R20
-S03,shopping,shipping_address,incorrect,direct|quasi,medium,direct,high,R10

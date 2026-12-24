@@ -1,5 +1,0 @@
-quasi_identifiers,classes,min_k,max_class,unique_records,unique_percent,records_in_classes_below_3,percent_below_3,records_in_classes_below_5,percent_below_5
-birth_year,5,31,50,0,0.0,0,0.0,0,0.0
-birth_year+gender,10,14,29,0,0.0,0,0.0,0,0.0
-birth_year+gender+department,50,1,10,1,0.5,21,10.5,90,45.0
-birth_year+gender+department+residence_city,127,1,4,76,38.0,144,72.0,200,100.0
