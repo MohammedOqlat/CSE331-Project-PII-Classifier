@@ -1,0 +1,32 @@
+keyword,scenario,role,sensitive,reason
+
+national_id,any,direct,yes,Official number identifies one person
+passport_number,any,direct,yes,Passport number identifies one person
+email,any,direct,yes,Email address reaches one person
+phone,any,direct,no,Phone number reaches one person
+student_id,university,direct,yes,Student number identifies one student
+campus_card_serial,university,direct,yes,Card serial identifies one student
+department,university,quasi,no,Department narrows down the student group
+program,university,quasi,no,Program narrows down the student group
+course_section,university,quasi,no,Course section narrows down enrolled students
+advisor_notes,university,review,review,Free text may contain personal details 
+scholarship_status,university,quasi,yes,Scholarship status reveals private financial information
+disability_accommodation,university,quasi,yes,Accommodation details reveal private information
+birth_year,university,quasi,no,Birth year narrows down the student group
+graduation_year,university,quasi,no,Graduation year narrows down possible students
+notes,any,review,review,Free text may contain personal information
+patient_record_number,healthcare,direct,yes,Record number identifies one patient
+diagnosis,healthcare,quasi,yes,Diagnosis reveals private health information
+medication,healthcare,quasi,yes,Medication may reveal a health condition
+department,healthcare,quasi,yes,Department may reveal the type of illness
+blood_type,healthcare,quasi,yes,Blood type is private health information
+customer_id,shopping,direct,yes,Customer identifier points to one account
+payment_token,shopping,direct,yes,Payment token links to one customer
+order_id,shopping,quasi,no,Order number identifies a transaction
+shipping_address,shopping,quasi,yes,Address may identify a household
+product_colour,shopping,none,no,Product colour does not identify a customer
+product_category,shopping,none,no,Product category does not identify a customer
+pickup_time_window,shopping,quasi,no,Pickup time may narrow down a customer visit
+refund_dispute_status,shopping,quasi,yes,Dispute status reveals private financial activity
+delivery_access_instruction,shopping,review,review,Free text may contain private access details
+gift_message,shopping,review,review,Free text may contain personal information
