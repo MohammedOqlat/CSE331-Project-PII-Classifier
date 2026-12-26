@@ -22,8 +22,26 @@ def keyword_matches(keyword, name):
         return True
     else:
         return False
-    
 
+def classify(field_name,scenario, rules):
+    cleaned_field_name = clean_name(field_name)
+    best_rule = None
+    best_score = None
+
+    for line in rules:
+        if (line['scenario'] != scenario) and (line['scenario'] != "any"):
+            continue
+        if keyword_matches(line['keyword'], cleaned_field_name) == False:
+            continue
+        score = (line['scenario']==scenario, len(line['keyword']))
+        if best_rule == None or score > best_score:
+            best_rule = line
+            best_score = score
+    if best_rule == None:
+        return {"role": "review", "sensitive": "review", "reason": "No rules matched"}
+    else:
+        return {"role":best_rule['role'],"sensitive": best_rule['sensitive'], "reason":best_rule['reason']}
+    
 
 
 if __name__ == "__main__":
@@ -35,3 +53,8 @@ if __name__ == "__main__":
     print(keyword_matches("phone","telephone"))
     print(keyword_matches("id","paid"))
     print(keyword_matches("national_id","national_id"))
+    print(classify("national_id", "university", rules))
+    print(classify("department", "healthcare", rules))
+    print(classify("department", "university", rules))
+    print(classify("Home Phone", "shopping", rules))
+    print(classify("xyz", "shopping", rules))

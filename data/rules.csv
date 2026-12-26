@@ -4,3 +4,4 @@ phone,any,direct,no,Reaches one person
 department,university,quasi,no,Narrows down which student
 department,healthcare,quasi,yes,Can reveal the type of illness
 notes,any,review,review,Free text can contain anything
+id,any,review,review,An id alone is unclear
