@@ -1,11 +1,17 @@
 from classifier import load_rules, classify
-from kanonymity import report
+from kanonymity import report, load_people
+from checks import check_input, check_synthetic
 
 def classify_one(rules):
-    field_name = input("Enter the field name: ")
+    field_name = input("Enter the field name (like birth_date): ")
     scenario = input("Enter the scenario: ")
     scenario = str.strip(scenario)
     scenario = str.lower(scenario)
+    error = check_input(field_name, scenario)
+    if error != "":
+        print(error)
+        return
+    
     classification = classify(field_name, scenario, rules)
     def show(value):
         if classification[value]=="review":
@@ -25,7 +31,11 @@ def main():
         if choice == "1":
             classify_one(rules)
         elif choice == "2":
-            report("data/people.csv")
+            people = load_people("data/people.csv")
+            if check_synthetic(people) == True:
+                report("data/people.csv")
+            else:
+                print("Rejected: data is not synthetic")
         elif choice == "0":
             break
         else:
