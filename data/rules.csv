@@ -1,5 +1,4 @@
 keyword,scenario,role,sensitive,reason
-
 national_id,any,direct,yes,Official number identifies one person
 passport_number,any,direct,yes,Passport number identifies one person
 email,any,direct,yes,Email address reaches one person
