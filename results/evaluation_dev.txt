@@ -1,0 +1,11 @@
+ROLE
+direct: Precision=1.0, Recall=1.0
+quasi: Precision=1.0, Recall=1.0
+none: Precision=1.0, Recall=1.0
+review: Precision=1.0, Recall=1.0
+SENSITIVE
+yes: Precision=1.0, Recall=1.0
+no: Precision=1.0, Recall=1.0
+review: Precision=1.0, Recall=1.0
+Wrong answers:
+Review rate: 0.16666666666666666
