@@ -1,6 +1,7 @@
 from classifier import load_rules, classify
 from kanonymity import report, load_people
 from checks import check_input, check_synthetic
+from evaluate import evaluate
 
 def classify_one(rules):
     field_name = input("Enter the field name (like birth_date): ")
@@ -26,7 +27,7 @@ def classify_one(rules):
 def main():
     rules = load_rules("data/rules.csv")
     while True:
-        choice = input("-----------------\nMenu:\n1 --> Classify\n2 --> k-anonymity\n0 --> exit\nYour choice: ").strip()
+        choice = input("-----------------\nMenu:\n1 --> Classify\n2 --> k-anonymity\n3 --> run evaluation\n0 --> exit\nYour choice: ").strip()
         print("-----------------")
         if choice == "1":
             classify_one(rules)
@@ -36,6 +37,10 @@ def main():
                 report("data/people.csv")
             else:
                 print("Rejected: data is not synthetic")
+        elif choice == "3":
+            print("-------------------")
+            evaluate("data/test_fields.csv")
+            print("-------------------")
         elif choice == "0":
             break
         else:

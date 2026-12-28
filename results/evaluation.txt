@@ -1,0 +1,77 @@
+ROLE
+direct: Precision=1.0, Recall=0.5
+quasi: Precision=1.0, Recall=0.36363636363636365
+none: Precision=None, Recall=0.0
+review: Precision=0.21739130434782608, Recall=1.0
+SENSITIVE
+yes: Precision=0.75, Recall=0.1875
+no: Precision=0.0, Recall=0.0
+review: Precision=0.21739130434782608, Recall=1.0
+Wrong answers:
+gpa (university)
+Expected: none, yes
+Predicted: review, review
+course_name (university)
+Expected: quasi, no
+Predicted: review, review
+tuition_fees (university)
+Expected: quasi, yes
+Predicted: review, review
+phone_number (university)
+Expected: direct, yes
+Predicted: direct, no
+medical_record_number (healthcare)
+Expected: direct, yes
+Predicted: review, review
+room_number (healthcare)
+Expected: quasi, yes
+Predicted: review, review
+order_id (shopping)
+Expected: quasi, yes
+Predicted: quasi, no
+payment_method (shopping)
+Expected: none, no
+Predicted: review, review
+product_weight (shopping)
+Expected: none, no
+Predicted: review, review
+purchase_date (shopping)
+Expected: quasi, no
+Predicted: review, review
+student_id (university)
+Expected: direct, no
+Predicted: direct, yes
+gender (university)
+Expected: quasi, no
+Predicted: review, review
+disciplinary_action (university)
+Expected: none, yes
+Predicted: review, review
+failed_courses_count (university)
+Expected: none, yes
+Predicted: review, review
+medical_record_code (healthcare)
+Expected: direct, yes
+Predicted: review, review
+zip_code (healthcare)
+Expected: quasi, no
+Predicted: review, review
+disease (healthcare)
+Expected: none, yes
+Predicted: review, review
+favorite_color (healthcare)
+Expected: none, no
+Predicted: review, review
+full_name (shopping)
+Expected: direct, no
+Predicted: review, review
+phone_number (shopping)
+Expected: direct, yes
+Predicted: direct, no
+address (shopping)
+Expected: quasi, yes
+Predicted: review, review
+account_balance (shopping)
+Expected: none, yes
+Predicted: review, review
+Review rate: 0.7666666666666667
