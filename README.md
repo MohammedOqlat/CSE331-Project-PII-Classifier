@@ -24,7 +24,7 @@ You just need Python 3.10 or newer. Open the main project folder and run:
 python main.py
 ```
 
-Menu: `1` classify a field, `2` k-anonymity report, `0` exit.
+Menu: `1` classify a field, `2` k-anonymity report, `3` run evaluation, `0` exit.
 
 To run only the k-anonymity report:
 
@@ -52,7 +52,7 @@ When we use more columns, it is easier to find one person.
 | `main.py` | Mohammad Oqleh | Shows the menu and connects the other files. |
 | `classifier.py` | Mohammad Oqleh | Looks for the best rule. If there is no rule, it says review. |
 | `checks.py` | Abdullah | Rejects wrong input and checks that IDs start with `SYN-`. |
-| `data/rules.csv` | Abdullah | 31 classification rules, each with a reason. |
+| `data/rules.csv` | Abdullah | 30 classification rules, each with a reason. |
 | `data/dev_fields.csv` | Abdullah | 30 example fields used while writing the rules. |
 | `kanonymity.py` | Mohammad Bani-issa | Counts groups, k and unique people. |
 | `data/people.csv` | Mohammad Bani-issa | 40 fake students, 10 in each of 4 cities. |
